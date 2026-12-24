@@ -1,17 +1,21 @@
-import React from 'react'
 import MacWindow from './MacWindow'
 import './resume.scss'
 
-const Resume = ( {windowName, setWindowState} ) => {
+const Resume = ({ windowName }) => {
+  const url = '/resume.pdf'
   return (
-    <div>
-      <MacWindow  windowName={windowName} setWindowState={setWindowState}>
-        <div className="resume-window">
-            <iframe src="./resume.pdf" frameBorder="0"></iframe>
-            {/* iframe ya embed koi bhi tag use kr skte hai */}
+    <MacWindow windowName={windowName}>
+      <div className="resume-window">
+        <div className="resume-toolbar">
+          <span className="name">resume.pdf</span>
+          <div className="resume-actions">
+            <a href={url} download>Download</a>
+            <a href={url} target="_blank" rel="noreferrer">Open in new tab</a>
+          </div>
         </div>
-      </MacWindow>
-    </div>
+        <iframe src={url} title="Resume" frameBorder="0" />
+      </div>
+    </MacWindow>
   )
 }
 
