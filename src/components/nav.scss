@@ -1,35 +1,101 @@
-nav{
-    width: 100%;
-    color: white;
-    padding-inline: 0.75rem;
-    padding-block: 0.3rem;
-    background-color: #9e9e9e1b;
-    backdrop-filter: blur(5px);
+.nav {
+  position: relative;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  padding-inline: var(--sp-3);
+  background: var(--surface-1);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border-1);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  user-select: none;
+}
 
-    display: flex;
-    justify-content: space-between;
+.nav__group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
 
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  &--right {
+    gap: var(--sp-1);
+  }
+}
 
-    .left, .right{
-        display: flex;
-        gap: 0.9rem;
-        align-items: center;
+.nav__apple {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: var(--sp-1);
 
-        p{
-            font-size: 0.9rem;
-        }
+  img {
+    width: 15px;
+    height: 15px;
+  }
+}
 
-        img{
-            width: 1rem;
-        }
+.nav__name {
+  margin-right: var(--sp-2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nav__menu,
+.nav__icon {
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  color: var(--text-1);
+  transition: background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--hover-tint-strong);
+  }
+
+  &:active {
+    background: var(--hover-tint);
+  }
+}
+
+.nav__menu {
+  padding: 2px var(--sp-2);
+  font-size: var(--fs-md);
+  line-height: 18px;
+}
+
+.nav__icon {
+  width: 24px;
+  height: 24px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &--static {
+    opacity: 0.85;
+
+    &:hover {
+      background: none;
     }
+  }
+}
 
-    .right{
-        gap: 0.6rem;
-        .nav-item{
-            font-size: 0.9rem;
-            word-spacing: 1px;
-        }
-    }
+/* Menu-bar clock rendered by DateTime.jsx — nav chrome lives here. */
+.nav__clock {
+  padding-inline: var(--sp-1);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .nav__menu {
+    display: none;
+  }
 }

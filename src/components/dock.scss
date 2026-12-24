@@ -1,61 +1,157 @@
 .dock {
-    display: flex;
-    gap: 0.75rem;
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgb(63, 63, 63, 0.395);
-    padding-inline: 0.75rem;
-    padding-block: 0.65rem;
-    border-radius: 0.5rem;
+  position: absolute;
+  bottom: var(--sp-3);
+  left: 50%;
+  z-index: 9000;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+}
 
-    backdrop-filter: blur();
+.dock__divider {
+  align-self: center;
+  width: 1px;
+  height: 40px;
+  margin-inline: var(--sp-1);
+  background: var(--border-2);
+}
 
-    .icon {
-        padding: 0.5rem;
-        border-radius: 0.5rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        // aspect-ratio: 1/1;
+.dock-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dock-icon);
+  height: var(--dock-icon);
+  border-radius: var(--r-md);
+  transform-origin: bottom center;
+  animation: rise-in var(--dur-slow) var(--ease-spring) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
 
-        width: 3.2rem;
-        height: 3.2rem;
-        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+.dock-icon__glyph {
+  display: grid;
+  place-items: center;
+  width: var(--dock-glyph);
+  height: var(--dock-glyph);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--tile-dark-1), var(--tile-dark-2));
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--glass-highlight);
+  transition: filter var(--dur-fast) var(--ease-out);
+
+  img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.dock-icon:hover .dock-icon__glyph,
+.dock-icon:focus-visible .dock-icon__glyph {
+  filter: brightness(1.16) saturate(1.05);
+}
+
+.dock-icon:active .dock-icon__glyph {
+  filter: brightness(0.94);
+}
+
+/* Brand tiles — colours come from tokens.scss */
+.dock-icon--amber .dock-icon__glyph {
+  background: linear-gradient(180deg, var(--tile-amber-1), var(--tile-amber-2));
+}
+
+.dock-icon--rose .dock-icon__glyph {
+  background: linear-gradient(180deg, var(--tile-rose-1), var(--tile-rose-2));
+}
+
+.dock-icon--violet .dock-icon__glyph {
+  background: linear-gradient(180deg, var(--tile-violet-1), var(--tile-violet-2));
+}
+
+.dock-icon--green .dock-icon__glyph {
+  background: linear-gradient(180deg, var(--tile-green-1), var(--tile-green-2));
+}
+
+.dock-icon--plum .dock-icon__glyph {
+  background: linear-gradient(180deg, var(--tile-plum-1), var(--tile-plum-2));
+}
+
+/* Running indicator */
+.dock-icon.is-open::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--text-1);
+  opacity: 0.65;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.dock-icon.is-front::after {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Tooltip */
+.dock-icon__tip {
+  position: absolute;
+  bottom: calc(100% + var(--sp-2));
+  left: 50%;
+  padding: var(--sp-1) var(--sp-2);
+  transform: translate(-50%, 4px);
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-md);
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.dock-icon:hover .dock-icon__tip,
+.dock-icon:focus-visible .dock-icon__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 700px) {
+  .dock {
+    gap: 2px;
+    max-width: 94vw;
+    padding: var(--sp-2);
+  }
+
+  .dock__divider {
+    height: 28px;
+    margin-inline: 2px;
+  }
+
+  .dock-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dock-icon__glyph {
+    width: 36px;
+    height: 36px;
+
+    img {
+      width: 18px;
+      height: 18px;
     }
+  }
 
-    .icon:hover{
-        transform: scale(1.25) translateY(-20%);
-    }
-
-    .icon:hover + .icon,
-    .icon:has(+ .icon:hover)
-    {
-        transform: scale(1.1) translateY(-10%);
-    }
-
-    .github, .cli{
-        background-color: black;
-    }
-
-    .note{
-        background: linear-gradient(to bottom, rgb(255, 179, 87), rgb(255, 153, 28));
-    }
-
-    .pdf{
-        background: linear-gradient(to bottom,rgb(255, 65, 78), rgb(255, 25, 40));
-    }
-
-    .calendar, .mail{
-        background: linear-gradient(to bottom, rgb(105, 94, 255), rgb(66, 52, 255));
-    }
-
-    .spotify{
-        background: linear-gradient(to bottom, rgb(78, 176, 33), rgb(53, 142, 12));
-    }
-
-    .link{
-        background: linear-gradient(to bottom, rgb(163, 97, 170), rgb(142, 33, 152));
-    }
+  .dock-icon__tip {
+    display: none;
+  }
 }

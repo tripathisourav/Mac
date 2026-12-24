@@ -1,0 +1,170 @@
+/**
+ * Design tokens — the single source of truth for colour, type, spacing,
+ * elevation and motion in CSS. Durations/easings mirror `src/lib/motion.js`.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-0: #050508;
+  --bg-1: #0a0a12;
+  --bg-2: #12121c;
+  --surface-1: rgba(20, 20, 30, 0.72);
+  --surface-2: rgba(28, 28, 40, 0.85);
+  --surface-3: rgba(38, 38, 52, 0.92);
+  --surface-solid: #14141e;
+
+  /* Hairlines */
+  --border-1: rgba(255, 255, 255, 0.06);
+  --border-2: rgba(255, 255, 255, 0.1);
+  --border-3: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-1: #f7f7fa;
+  --text-2: #a8a8b5;
+  --text-3: #6b6b7b;
+
+  /* Accents + status */
+  --accent-1: #8b5cf6;
+  --accent-2: #6366f1;
+  --accent-3: #14b8a6;
+  --accent-soft: rgba(139, 92, 246, 0.25);
+  --accent-glow: rgba(139, 92, 246, 0.35);
+  --success: #28c840;
+  --warning: #febc2e;
+  --danger: #ff5f57;
+
+  /* Interaction tints */
+  --hover-tint: rgba(255, 255, 255, 0.06);
+  --hover-tint-strong: rgba(255, 255, 255, 0.12);
+  --on-accent: #ffffff;
+  --on-accent-muted: rgba(255, 255, 255, 0.8);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --glyph-on-dot: rgba(0, 0, 0, 0.65);
+  --sheen: rgba(255, 255, 255, 0.55);
+  --label-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  --scrollbar: rgba(255, 255, 255, 0.15);
+  --scrollbar-hover: rgba(255, 255, 255, 0.28);
+
+  /* Wallpaper aurora */
+  --aurora-1: rgba(139, 92, 246, 0.6);
+  --aurora-2: rgba(99, 102, 241, 0.5);
+  --aurora-3: rgba(20, 184, 166, 0.42);
+
+  /* Brand tiles (dock icons) */
+  --tile-dark-1: #26262f;
+  --tile-dark-2: #0c0c12;
+  --tile-amber-1: #ffb357;
+  --tile-amber-2: #ff991c;
+  --tile-rose-1: #ff5460;
+  --tile-rose-2: #ff1f2d;
+  --tile-violet-1: #6f66ff;
+  --tile-violet-2: #4a3bff;
+  --tile-green-1: #4eb021;
+  --tile-green-2: #358e0c;
+  --tile-plum-1: #a361aa;
+  --tile-plum-2: #8e2198;
+  --spotify-green: #1db954;
+
+  /* Terminal is dark in both themes, like the real app */
+  --terminal-bg: #0b0b12;
+  --boot-bg: #000000;
+
+  /* Type */
+  --font-sans: 'Inter', 'SF Pro Display', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Cascadia Code', monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-full: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-window-active: 0 40px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+  /* Motion — mirrors src/lib/motion.js */
+  --dur-fast: 0.15s;
+  --dur-base: 0.25s;
+  --dur-slow: 0.4s;
+  --dur-shimmer: 1.4s;
+  --dur-ambient: 30s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --nav-height: 28px;
+  --dock-icon: 56px;
+  --dock-glyph: 44px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-0: #f0f0f5;
+  --bg-1: #e8e8f0;
+  --bg-2: #ffffff;
+  --surface-1: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.88);
+  --surface-3: rgba(255, 255, 255, 0.95);
+  --surface-solid: #ffffff;
+
+  --border-1: rgba(0, 0, 0, 0.08);
+  --border-2: rgba(0, 0, 0, 0.12);
+  --border-3: rgba(0, 0, 0, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+
+  --text-1: #0a0a12;
+  --text-2: #52525b;
+  --text-3: #71717a;
+
+  --accent-1: #7c3aed;
+  --accent-2: #4f46e5;
+  --accent-3: #0d9488;
+  --accent-soft: rgba(124, 58, 237, 0.16);
+  --accent-glow: rgba(124, 58, 237, 0.28);
+
+  --hover-tint: rgba(0, 0, 0, 0.05);
+  --hover-tint-strong: rgba(0, 0, 0, 0.09);
+  --scrim: rgba(20, 20, 30, 0.28);
+  --label-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+  --scrollbar: rgba(0, 0, 0, 0.18);
+  --scrollbar-hover: rgba(0, 0, 0, 0.32);
+
+  /* Soft peach + sky instead of the night aurora */
+  --aurora-1: rgba(255, 178, 138, 0.55);
+  --aurora-2: rgba(147, 197, 253, 0.5);
+  --aurora-3: rgba(253, 224, 190, 0.6);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.18);
+  --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-window-active: 0 40px 100px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.1);
+}

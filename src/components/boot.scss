@@ -1,0 +1,59 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  background: var(--boot-bg);
+  cursor: pointer;
+}
+
+.boot__glow {
+  position: absolute;
+  width: min(60vw, 460px);
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  background: radial-gradient(circle, var(--accent-1) 0%, transparent 65%);
+  filter: blur(48px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.boot__logo {
+  position: relative;
+  width: 72px;
+  height: auto;
+}
+
+.boot__track {
+  position: relative;
+  width: 200px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--border-2);
+  overflow: hidden;
+}
+
+.boot__fill {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, var(--sheen), transparent);
+    animation: bar-shimmer var(--dur-shimmer) linear infinite;
+  }
+}

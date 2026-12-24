@@ -1,72 +1,67 @@
-import { useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useStore, LINKS, TITLES, reduced } from '../store'
-import { sounds } from '../hooks/useSound'
+import DockIcon from './DockIcon'
+import { DOCK_APP_ITEMS, DOCK_LINK_ITEMS } from '../lib/constants'
+import { isLowPower } from '../lib/device'
+import { MOTION, prefersReducedMotion } from '../lib/motion'
+import { useEventListener } from '../hooks/useEventListener'
 import './dock.scss'
 
-const ITEMS = [
-  ['github', 'github'], ['note', 'note'], ['resume', 'pdf'],
-  ['Calendar', 'calendar', 'calender'], ['spotify', 'spotify'],
-  ['Email', 'mail'], ['LinkedIn', 'link'], ['cli', 'cli'],
-]
+/** Magnification field: spread (px), lift (px) and peak extra scale. */
+const FIELD = { spread: 80, lift: 12, scale: 0.4 }
 
+const isStill = () => prefersReducedMotion() || isLowPower()
+
+/**
+ * macOS-style dock. Icon magnification is rAF-throttled so it costs at most
+ * one GSAP tick per frame, regardless of how fast the pointer moves.
+ */
 const Dock = () => {
-  const wins = useStore((s) => s.wins)
-  const open = useStore((s) => s.open)
-  const sound = useStore((s) => s.sound)
-  const ref = useRef(null)
+  const dockRef = useRef(null)
+  const rafRef = useRef(0)
 
-  const magnify = (x) => {
-    if (reduced) return
-    ref.current.querySelectorAll('.icon').forEach((el) => {
-      const b = el.getBoundingClientRect()
-      const d = x === null ? Infinity : x - (b.left + b.width / 2)
-      const k = Math.exp(-((d / 90) ** 2))
-      gsap.to(el, { scale: 1 + 0.35 * k, y: -10 * k, duration: 0.15, overwrite: 'auto' })
+  const magnify = useCallback((clientX) => {
+    if (isStill() || !dockRef.current || rafRef.current) return
+
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0
+      dockRef.current?.querySelectorAll('.dock-icon').forEach((icon) => {
+        const rect = icon.getBoundingClientRect()
+        const distance = clientX - (rect.left + rect.width / 2)
+        const influence = Math.exp(-(distance * distance) / (FIELD.spread * FIELD.spread))
+        gsap.to(icon, {
+          scale: 1 + FIELD.scale * influence,
+          y: -FIELD.lift * influence,
+          ...MOTION.fast,
+          overwrite: 'auto',
+        })
+      })
     })
-  }
+  }, [])
 
-  const bounce = (el) => {
-    if (reduced) return
-    gsap.fromTo(
-      el,
-      { y: 0 },
-      { y: -22, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' }
-    )
-  }
+  const reset = useCallback(() => {
+    if (!dockRef.current) return
+    dockRef.current.querySelectorAll('.dock-icon').forEach((icon) => {
+      gsap.to(icon, { scale: 1, y: 0, ...MOTION.slow, overwrite: 'auto' })
+    })
+  }, [])
+
+  useEventListener('pointermove', (event) => magnify(event.clientX), dockRef)
+  useEventListener('pointerleave', reset, dockRef)
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), [])
+
+  const linkOffset = DOCK_APP_ITEMS.length + 1
 
   return (
-    <footer
-      className="dock"
-      ref={ref}
-      onMouseMove={(e) => magnify(e.clientX)}
-      onMouseLeave={() => magnify(null)}
-    >
-      {ITEMS.map(([id, cls, file = cls]) => {
-        const isApp = !!TITLES[id]
-        return (
-          <button
-            key={id}
-            data-app={id}
-            data-tip={TITLES[id] ?? id}
-            aria-label={TITLES[id] ?? id}
-            className={`icon ${cls} ${wins[id]?.open ? 'running' : ''}`}
-            onClick={(e) => {
-              if (isApp) {
-                const wasOpen = wins[id]?.open
-                open(id)
-                sounds.open(sound)
-                if (!wasOpen) bounce(e.currentTarget)
-              } else {
-                sounds.click(sound)
-                window.open(LINKS[id], '_blank', 'noopener')
-              }
-            }}
-          >
-            <img src={`/doc-icons/${file}.svg`} alt="" />
-          </button>
-        )
-      })}
+    <footer className="dock" ref={dockRef} aria-label="Dock">
+      {DOCK_APP_ITEMS.map((item, index) => (
+        <DockIcon key={item.id} item={item} index={index} />
+      ))}
+      <span className="dock__divider" aria-hidden="true" />
+      {DOCK_LINK_ITEMS.map((item, index) => (
+        <DockIcon key={item.id} item={item} index={linkOffset + index} />
+      ))}
     </footer>
   )
 }

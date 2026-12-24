@@ -1,16 +1,35 @@
 .wallpaper {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
   z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg-0);
 }
 
-.wallpaper--fallback {
+.wallpaper__aurora {
+  position: absolute;
+  inset: -20%;
   background:
-    radial-gradient(60% 50% at 20% 20%, #6366f133, transparent),
-    radial-gradient(50% 60% at 80% 30%, #8b5cf633, transparent),
-    radial-gradient(60% 60% at 50% 90%, #14b8a633, transparent),
-    var(--bg-fallback, #0a0a0f);
+    radial-gradient(38% 52% at 22% 24%, var(--aurora-1), transparent 70%),
+    radial-gradient(46% 58% at 78% 26%, var(--aurora-2), transparent 72%),
+    radial-gradient(52% 56% at 52% 88%, var(--aurora-3), transparent 70%);
+  animation: aurora-drift var(--dur-ambient) ease-in-out infinite alternate;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Low-core machines keep the gradients but drop the drift. */
+.wallpaper--still .wallpaper__aurora {
+  animation: none;
+  will-change: auto;
+}
+
+.wallpaper__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 50%, var(--bg-0) 100%);
 }

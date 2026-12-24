@@ -1,0 +1,15 @@
+.fps-meter {
+  position: fixed;
+  top: var(--nav-height);
+  right: var(--sp-2);
+  z-index: 100000;
+  margin-top: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  pointer-events: none;
+}
