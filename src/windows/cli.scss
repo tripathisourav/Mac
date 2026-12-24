@@ -1,0 +1,34 @@
+.cli {
+  height: 100%;
+  background: var(--terminal-bg);
+  font-family: var(--font-mono);
+
+  /* react-console-emulator ships inline styles — override them here. */
+  [name='react-console-emulator'] {
+    height: 100%;
+    max-height: none;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-family: var(--font-mono) !important;
+  }
+
+  [name='react-console-emulator__content'] {
+    padding: var(--sp-4) var(--sp-5) var(--sp-8) !important;
+    color: var(--text-2) !important;
+    font-family: var(--font-mono) !important;
+    font-size: var(--fs-md) !important;
+    line-height: 1.6;
+  }
+
+  [name='react-console-emulator__promptLabel'] {
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  [name='react-console-emulator__input'] {
+    color: var(--text-1) !important;
+    font-family: var(--font-mono) !important;
+    font-size: var(--fs-md) !important;
+    caret-color: var(--accent-3);
+  }
+}

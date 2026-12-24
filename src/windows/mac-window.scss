@@ -1,0 +1,25 @@
+.window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--shadow-window);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  transition: box-shadow var(--dur-base) var(--ease-smooth), border-color var(--dur-base) var(--ease-smooth);
+
+  &.is-active {
+    border-color: var(--border-3);
+    box-shadow: var(--shadow-window-active);
+  }
+}
+
+.window__content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

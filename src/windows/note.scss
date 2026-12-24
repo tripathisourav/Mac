@@ -1,0 +1,124 @@
+.note {
+  height: 100%;
+  padding: var(--sp-6) var(--sp-6) var(--sp-10);
+  overflow-y: auto;
+  color: var(--text-2);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+
+  h1,
+  h2,
+  h3 {
+    margin: var(--sp-5) 0 var(--sp-2);
+    color: var(--text-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h1 {
+    font-size: var(--fs-2xl);
+  }
+
+  h2 {
+    font-size: var(--fs-xl);
+  }
+
+  h3 {
+    font-size: var(--fs-lg);
+  }
+
+  p,
+  ul,
+  ol,
+  table,
+  blockquote,
+  pre {
+    margin-bottom: var(--sp-4);
+  }
+
+  ul {
+    padding-left: var(--sp-5);
+    list-style: disc;
+  }
+
+  ol {
+    padding-left: var(--sp-5);
+    list-style: decimal;
+  }
+
+  li {
+    margin-bottom: var(--sp-1);
+  }
+
+  strong {
+    color: var(--text-1);
+  }
+
+  a {
+    color: var(--accent-1);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  blockquote {
+    padding-left: var(--sp-4);
+    border-left: 3px solid var(--accent-1);
+    color: var(--text-3);
+  }
+
+  hr {
+    margin: var(--sp-6) 0;
+    border: 0;
+    border-top: 1px solid var(--border-1);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--border-1);
+    text-align: left;
+  }
+
+  th {
+    background: var(--hover-tint);
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  code {
+    font-family: var(--font-mono);
+  }
+}
+
+.note__inline-code {
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  background: var(--hover-tint);
+  color: var(--text-1);
+  font-size: 0.9em;
+}
+
+/* Fallback for fenced blocks whose language isn't registered. */
+.note__code {
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-4);
+  overflow-x: auto;
+  border-radius: var(--r-md);
+  background: var(--surface-solid);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}

@@ -1,0 +1,80 @@
+.window__titlebar {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  height: 44px;
+  padding-inline: var(--sp-3);
+  border-bottom: 1px solid var(--border-1);
+  background: transparent;
+  user-select: none;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.window__dots {
+  display: flex;
+  gap: var(--sp-2);
+  justify-self: start;
+  cursor: default;
+}
+
+.window__dot {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-full);
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+
+  span {
+    color: var(--glyph-on-dot);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  &--close {
+    background: var(--danger);
+  }
+
+  &--minimize {
+    background: var(--warning);
+  }
+
+  &--maximize {
+    background: var(--success);
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.window__dots:hover .window__dot span,
+.window__dot:focus-visible span {
+  opacity: 1;
+}
+
+/* Inactive windows dim their traffic lights, exactly like macOS. */
+.window__titlebar:not(.is-active) .window__dot {
+  background: var(--border-3);
+}
+
+.window__title {
+  grid-column: 2;
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+}
