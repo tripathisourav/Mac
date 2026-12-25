@@ -40,19 +40,9 @@ export const useOpenWindow = () => useStore((state) => state.openWindow)
 export const useCloseWindow = () => useStore((state) => state.closeWindow)
 export const useFocusWindow = () => useStore((state) => state.focusWindow)
 export const useCloseFrontWindow = () => useStore((state) => state.closeFrontWindow)
-
-/** All window actions in one stable object (for components driving a window). */
-export const useWindowActions = () =>
-  useStore(
-    useShallow((state) => ({
-      openWindow: state.openWindow,
-      closeWindow: state.closeWindow,
-      focusWindow: state.focusWindow,
-      minimizeWindow: state.minimizeWindow,
-      toggleMaximize: state.toggleMaximize,
-      setWindowBounds: state.setWindowBounds,
-    }))
-  )
+export const useMinimizeWindow = () => useStore((state) => state.minimizeWindow)
+export const useToggleMaximize = () => useStore((state) => state.toggleMaximize)
+export const useSetWindowBounds = () => useStore((state) => state.setWindowBounds)
 
 /** Theme/sound mutators in one stable object. */
 export const usePrefsActions = () =>

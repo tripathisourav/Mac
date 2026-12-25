@@ -1,26 +1,31 @@
 import { useRef } from 'react'
 import { Rnd } from 'react-rnd'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
 import PropTypes from 'prop-types'
 import WindowTitleBar from './WindowTitleBar'
 import { cn } from '../lib/cn'
 import { MOBILE_BREAKPOINT, NAV_HEIGHT, TITLES } from '../lib/constants'
-import { getDockIconCenter, originFromPoint } from '../lib/dom'
-import { MOTION } from '../lib/motion'
-import { useIsActiveWindow, useWindow, useWindowActions } from '../store'
+import {
+  useCloseWindow,
+  useFocusWindow,
+  useIsActiveWindow,
+  useMinimizeWindow,
+  useSetWindowBounds,
+  useToggleMaximize,
+  useWindow,
+} from '../store'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useWindowSize } from '../hooks/useWindowSize'
 import { useSound } from '../hooks/useSound'
+import { useWindowMotion } from '../hooks/useWindowMotion'
 import './mac-window.scss'
 
 const MIN_WIDTH = 320
 const MIN_HEIGHT = 240
 
 /**
- * Window shell — owns geometry, stacking and the open / close / minimize /
- * maximize choreography. Chrome (traffic lights, title, drag handle) lives
- * in `WindowTitleBar`; window content is passed as children.
+ * Window shell — owns geometry, stacking and chrome wiring. The open / close /
+ * minimize / maximize choreography lives in `useWindowMotion`; chrome (traffic
+ * lights, title, drag handle) lives in `WindowTitleBar`.
  *
  * @param {object} props
  * @param {string} props.windowName — store id ('github'|'note'|'resume'|'spotify'|'cli')
@@ -29,108 +34,31 @@ const MIN_HEIGHT = 240
 const MacWindow = ({ windowName, children }) => {
   const win = useWindow(windowName)
   const isActive = useIsActiveWindow(windowName)
-  const { focusWindow, closeWindow, minimizeWindow, toggleMaximize, setWindowBounds } = useWindowActions()
+  const focusWindow = useFocusWindow()
+  const closeWindow = useCloseWindow()
+  const minimizeWindow = useMinimizeWindow()
+  const toggleMaximize = useToggleMaximize()
+  const setWindowBounds = useSetWindowBounds()
   const { width: viewportWidth, height: viewportHeight } = useWindowSize()
   const sound = useSound()
+  const isReduced = useReducedMotion()
 
   const panelRef = useRef(null)
-  const hasRestoredRef = useRef(false)
-  const hasMaximizedRef = useRef(false)
+
+  const { onClose, onMinimize } = useWindowMotion({
+    panelRef,
+    windowName,
+    win,
+    isReduced,
+    closeWindow: () => {
+      sound.close()
+      closeWindow(windowName)
+    },
+    minimizeWindow: () => minimizeWindow(windowName),
+  })
 
   const isMobile = viewportWidth < MOBILE_BREAKPOINT
   const isFullBleed = isMobile || win.maximized
-  const isReduced = useReducedMotion()
-
-  /** Shared "grow out of the dock icon" entrance. */
-  const growFromDock = (panel, startScale) => {
-    const origin = originFromPoint(panel, getDockIconCenter(windowName))
-    gsap.fromTo(
-      panel,
-      { scale: startScale, x: 0, y: 0, opacity: 0, transformOrigin: origin },
-      {
-        scale: 1,
-        x: 0,
-        y: 0,
-        opacity: 1,
-        transformOrigin: origin,
-        ...MOTION.window,
-        clearProps: 'transform',
-        overwrite: 'auto',
-      }
-    )
-  }
-
-  // Open (mount) — scale up from the dock icon.
-  useGSAP(
-    () => {
-      const panel = panelRef.current
-      if (!panel || isReduced) return
-      growFromDock(panel, 0.6)
-    },
-    { scope: panelRef }
-  )
-
-  // Restore from the dock after a minimize.
-  useGSAP(
-    () => {
-      if (!hasRestoredRef.current) {
-        hasRestoredRef.current = true
-        return
-      }
-      const panel = panelRef.current
-      if (win.minimized || !panel || isReduced) return
-      growFromDock(panel, 0.15)
-    },
-    { dependencies: [win.minimized], scope: panelRef }
-  )
-
-  // Maximize / restore — a small settle so the jump between sizes reads as motion.
-  useGSAP(
-    () => {
-      if (!hasMaximizedRef.current) {
-        hasMaximizedRef.current = true
-        return
-      }
-      const panel = panelRef.current
-      if (!panel || isReduced) return
-      gsap.fromTo(panel, { scale: 0.95 }, { scale: 1, ...MOTION.slow, clearProps: 'transform', overwrite: 'auto' })
-    },
-    { dependencies: [win.maximized], scope: panelRef }
-  )
-
-  /** Play an exit tween, then hand control back to the store. */
-  const exitTo = (vars, done) => {
-    const panel = panelRef.current
-    if (!panel || isReduced) {
-      done()
-      return
-    }
-    gsap.to(panel, { ...vars, opacity: 0, ...MOTION.close, overwrite: 'auto', onComplete: done })
-  }
-
-  const onClose = () => {
-    sound.close()
-    exitTo({ scale: 0.72, transformOrigin: 'center center' }, () => closeWindow(windowName))
-  }
-
-  const onMinimize = () => {
-    const panel = panelRef.current
-    const dock = getDockIconCenter(windowName)
-    if (!panel || !dock || isReduced) {
-      minimizeWindow(windowName)
-      return
-    }
-    const rect = panel.getBoundingClientRect()
-    exitTo(
-      {
-        x: dock.x - (rect.left + rect.width / 2),
-        y: dock.y - (rect.top + rect.height / 2),
-        scale: 0.15,
-        transformOrigin: 'center center',
-      },
-      () => minimizeWindow(windowName)
-    )
-  }
 
   const size = isFullBleed
     ? { width: viewportWidth, height: viewportHeight - NAV_HEIGHT }
